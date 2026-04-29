@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejador de Aulas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TELA DE LOGIN -->
+    <div id="telaLogin" class="login-container">
+        <div class="login-box">
+            <h1>🔒 Planejador de Aulas</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Sistema seguro para planejamento escolar</p>
+            
+            <form id="loginForm" onsubmit="event.preventDefault(); fazerLogin();">
+                <h2>Acessar Sistema</h2>
+                <div class="form-group">
+                    <label>Usuário:</label>
+                    <input type="text" id="loginUsuario" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="loginSenha" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="lembrarUsuario" style="width: auto;">
+                    <label for="lembrarUsuario" style="margin: 0; font-weight: normal;">Lembrar usuário</label>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    <a href="#" onclick="mostrarRecuperacao(); return false;" style="color: #0047B6;">Esqueci minha senha</a>
+                </p>
+                <p style="text-align: center; margin-top: 10px;">
+                    Não tem conta? <a href="#" onclick="mostrarCadastro(); return false;" style="color: #0047B6;">Cadastre-se</a>
+                </p>
+            </form>
+
+            <form id="cadastroForm" class="hidden" onsubmit="event.preventDefault(); fazerCadastro();">
+                <h2>Criar Conta</h2>
+                <div class="form-group">
+                    <label>Nome completo:</label>
+                    <input type="text" id="cadastroNome" required>
+                </div>
+                <div class="form-group">
+                    <label>Usuário:</label>
+                    <input type="text" id="cadastroUsuario" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="cadastroEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="cadastroSenha" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirmar senha:</label>
+                    <input type="password" id="cadastroConfirmarSenha" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="termosUso" required style="width: auto;">
+                    <label for="termosUso" style="margin: 0; font-weight: normal;">Concordo com os termos</label>
+                </div>
+                <button type="submit" class="btn-login">Criar Conta</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    Já tem conta? <a href="#" onclick="mostrarLogin(); return false;" style="color: #0047B6;">Faça login</a>
+                </p>
+            </form>
+
+            <form id="recuperacaoForm" class="hidden" onsubmit="event.preventDefault(); iniciarRecuperacao();">
+                <h2>Recuperar Senha</h2>
+                <div class="form-group">
+                    <label>Email cadastrado:</label>
+                    <input type="email" id="recuperacaoEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Usuário:</label>
+                    <input type="text" id="recuperacaoUsuario" required>
+                </div>
+                <button type="submit" class="btn-login">Enviar Link de Recuperação</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    <a href="#" onclick="mostrarLogin(); return false;" style="color: #0047B6;">Lembrou a senha? Fazer login</a>
+                </p>
+            </form>
+
+            <form id="novaSenhaForm" class="hidden" onsubmit="event.preventDefault(); definirNovaSenha();">
+                <h2>Nova Senha</h2>
+                <div class="form-group">
+                    <label>Código de verificação:</label>
+                    <input type="text" id="codigoVerificacao" required>
+                </div>
+                <div class="form-group">
+                    <label>Nova senha:</label>
+                    <input type="password" id="novaSenha" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirmar nova senha:</label>
+                    <input type="password" id="confirmarNovaSenha" required>
+                </div>
+                <button type="submit" class="btn-login">Definir Nova Senha</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    <a href="#" onclick="mostrarRecuperacao(); return false;" style="color: #0047B6;">Voltar para recuperação</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- APLICAÇÃO PRINCIPAL -->
+    <div id="appPrincipal" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 style="margin: 0; font-size: 24px;">📚 Planejador de Aulas</h1>
+                    <p style="margin: 5px 0 0; opacity: 0.9;">Bem-vindo, <span id="userCumprimento">Professor</span>!</p>
+                </div>
+                
+                <div class="header-right">
+                    <div class="api-key-box">
+                        <label for="geminiApiKey">🔑 API KEY:</label>
+                        <input type="password" id="geminiApiKey" placeholder="Cole sua chave aqui..." style="padding: 5px; border-radius: 4px; border: none; width: 180px;">
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button id="btnAdmin" onclick="abrirPainelAdmin()" class="hidden btn-header">
+                            ⚙️ Administração
+                        </button>
+                        <button onclick="abrirConfiguracaoHorario()" class="btn-header">
+                            🕐 Meu Horário
+                        </button>
+                        <button onclick="fazerLogout()" class="btn-header btn-logout">
+                            🚪 Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- PÁGINA DE SEMANAS -->
+            <div id="paginaSemanas">
+                <div class="card">
+                    <h2 style="color: #0047B6; margin-top: 0;">Configurações do Ano Letivo</h2>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Data de início do ano letivo:</label>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input type="date" id="inicioLetivo" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px;">
+                            <button id="btnHoje" class="btn-primary">
+                                Usar hoje
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="exportarParaDOC()" class="btn-success">
+                            📋 Exportar DOC
+                        </button>
+                        <div id="statusHorario" style="padding: 10px; background: #fff3cd; border-radius: 6px; font-weight: 600;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 style="color: #0047B6; margin-top: 0;">Semanas Letivas</h2>
+                    <p id="contadorSemanas" style="color: #666; margin-bottom: 20px;">0 semanas geradas</p>
+                    <div id="listaSemanas" class="lista-semanas"></div>
+                </div>
+
+                <div class="card">
+                    <h3>💡 Como usar:</h3>
+                    <ol style="line-height: 1.8;">
+                        <li>Clique em "Meu Horário" para configurar seu horário semanal</li>
+                        <li>Configure a data de início do ano letivo</li>
+                        <li>Clique em uma semana para planejar suas aulas</li>
+                        <li>Use o botão 🤖 em cada aula para gerar com IA</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- PÁGINA DE AULAS -->
+            <div id="paginaAulas" class="hidden">
+                <div class="header-semana">
+                    <button id="voltar" class="btn-back">
+                        ← Voltar para semanas
+                    </button>
+                    <h2 id="tituloSemana" style="margin: 0; color: #0047B6;"></h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="exportarSemanaDOC()" class="btn-success">
+                            📄 Exportar Esta Semana
+                        </button>
+                        <button onclick="apagarTodaSemana()" class="btn-danger">
+                            🗑️ Apagar Toda a Semana
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [FIX] grade e anotações em containers separados:
+                     #gradeSemana recebe só a tabela de aulas (display:grid);
+                     #anotacoesSemanaContainer fica abaixo, fora do grid. -->
+                <div id="gradeSemana"></div>
+                <div id="anotacoesSemanaContainer"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL POPUP DA IA -->
+    <div id="modalIA" class="modal-overlay hidden" onclick="if(event.target===this) fecharModalIA()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: #0047B6; margin: 0;">🤖 Gerar Plano de Aula com IA</h3>
+                <button class="modal-close" onclick="fecharModalIA()">✖</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="info-box">
+                    <p><strong>Disciplina:</strong> <span id="modalDisciplina">-</span></p>
+                    <p><strong>Turma:</strong> <span id="modalTurma">-</span></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalTitulo">📌 Título da Aula:</label>
+                    <input type="text" id="modalTitulo" placeholder="Ex: Introdução à Citologia - A Célula" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="modalHabilidade">🎯 Habilidade BNCC / Foco:</label>
+                    <textarea id="modalHabilidade" placeholder="Ex: Compreender a estrutura celular e identificar organelas..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; min-height: 80px;"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="fecharModalIA()" class="btn-cancel">Cancelar</button>
+                <button id="btnGerarIA" onclick="gerarPlanoComIAModal()" class="btn-gerar">
+                    ✨ Gerar Planejamento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

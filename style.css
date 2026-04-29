@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-box {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.login-box h1 { color: #0047B6; text-align: center; margin-bottom: 10px; }
+.login-box h2 { color: #0047B6; margin-bottom: 20px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #0047B6;
+    box-shadow: 0 0 0 3px rgba(0, 71, 182, 0.1);
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #0047B6 0%, #2A6ED4 100%);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.btn-login:hover { transform: translateY(-2px); }
+
+/* APP PRINCIPAL */
+#appPrincipal {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(135deg, #0047B6 0%, #2A6ED4 100%);
+    color: white;
+    padding: 15px 30px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.api-key-box {
+    background: rgba(0,0,0,0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.api-key-box label { font-size: 12px; font-weight: bold; }
+
+.btn-header {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid white;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-header:hover { background: rgba(255,255,255,0.3); }
+.btn-logout { background: rgba(220, 53, 69, 0.8); border-color: rgba(255,255,255,0.4); }
+
+main { flex: 1; padding: 30px; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.btn-primary, .btn-success, .btn-danger, .btn-back, .btn-cancel, .btn-gerar {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+.btn-primary { background: #0047B6; color: white; }
+.btn-success { background: #2E7D32; color: white; }
+.btn-danger { background: #dc3545; color: white; }
+.btn-back { background: #666; color: white; }
+.btn-cancel { background: #666; color: white; }
+.btn-gerar { background: #6200EA; color: white; }
+
+button:hover { transform: translateY(-2px); }
+
+/* LISTA DE SEMANAS */
+.lista-semanas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+.semana-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #0047B6;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+.semana-item:hover { transform: translateY(-3px); }
+
+/* GRADE DE AULAS */
+.header-semana {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.grade-container {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    gap: 1px;
+    background: #f0f0f0;
+    border: 1px solid #f0f0f0;
+    overflow-x: auto;
+}
+
+.col-header {
+    background: #0047B6;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.cell {
+    background: white;
+    padding: 10px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cell-info {
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #0047B6;
+    font-weight: bold;
+}
+
+.cell textarea {
+    width: 100%;
+    flex: 1;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 11px;
+    resize: none;
+    margin-bottom: 5px;
+}
+
+.cell-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-ia {
+    background: #6200EA;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    transition: background 0.2s;
+}
+.btn-ia:hover {
+    background: #4a00b0;
+    transform: none;
+}
+
+/* [FIX] btn-apagar agora tem estado :hover explícito (sem transform para não
+   conflitar com o layout da grade de aulas) */
+.btn-apagar {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    flex: 1;
+    transition: background 0.2s;
+}
+.btn-apagar:hover {
+    background: #c62828;
+    transform: none;
+}
+
+/* MODAL POPUP */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body { padding: 20px; }
+
+.info-box {
+    background: #e3f2fd;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border-left: 4px solid #0047B6;
+}
+.info-box p { margin: 5px 0; font-size: 14px; }
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #f8f9fa;
+}
+
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; align-items: stretch; }
+    .header-right { flex-direction: column; }
+    .api-key-box { width: 100%; }
+    .grade-container { font-size: 12px; }
+}
