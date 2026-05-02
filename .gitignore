@@ -1,1 +1,3 @@
-Nothing needs to be added to .gitignore since only a markdown file (MELHORIAS.md) was added and there are no build artifacts, dependencies, or temporary files in the changes.
+Since the only change is the deletion of a source file (`script.js`) and there are no build artifacts, dependencies, or temporary files in the change list, no additional ignore rules are needed.
+
+The current `.gitignore` content is empty, and no new rules need to be added based on the provided changes.
